@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¡Feliz Cumpleaños, Gloria!</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ffe0ec, #fff5d1);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      overflow: hidden;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3em;
+      color: #d6336c;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .cake {
+      position: relative;
+      width: 300px;
+    }
+    .cake img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .flame {
+      width: 20px;
+      height: 30px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -35px;
+      cursor: pointer;
+      animation: flicker 0.3s infinite;
+      box-shadow: 0 0 10px rgba(255, 165, 0, 0.6);
+    }
+    @keyframes flicker {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+    .instruccion {
+      font-size: 1em;
+      color: #ff4500;
+      background: #fff8dc;
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    #wish {
+      display: none;
+      font-size: 1.8em;
+      color: #6c3483;
+      margin-top: 40px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .confetti, .balloon {
+      position: absolute;
+      animation: fall 5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0% { top: -50px; opacity: 1; }
+      100% { top: 100vh; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 ¡Feliz Cumpleaños, Gloria! 🎂</h1>
+  <p>22 años brillando como una estrella 🌟</p>
+
+  <div class="container">
+    <div class="cake">
+      <img src="https://static.vecteezy.com/system/resources/previews/024/639/169/original/cartoon-cake-delights-colorful-pastel-joy-for-parties-free-png.png" alt="Torta de cumpleaños">
+      <div class="flame" style="left: 40px;" onclick="apagar(this)"></div>
+      <div class="flame" style="left: 90px;" onclick="apagar(this)"></div>
+      <div class="flame" style="left: 140px;" onclick="apagar(this)"></div>
+      <div class="flame" style="left: 190px;" onclick="apagar(this)"></div>
+      <div class="flame" style="left: 240px;" onclick="apagar(this)"></div>
+    </div>
+    <div class="instruccion">🔥 Haz clic en las llamitas para apagarlas</div>
+  </div>
+
+  <p id="wish">✨ Tu deseo está en camino a hacerse realidad... ✨</p>
+
+  <audio id="soplo" src="https://www.soundjay.com/human/sounds/blow-1.mp3"></audio>
+  <audio id="confeti" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+
+  <script>
+    let velasApagadas = 0;
+    function apagar(elemento) {
+      if (elemento.style.display !== "none") {
+        elemento.style.display = "none";
+        velasApagadas++;
+        document.getElementById("soplo").play();
+        if (velasApagadas === 5) {
+          document.getElementById("wish").style.display = "block";
+          setTimeout(() => {
+            document.getElementById("confeti").play();
+            lanzarConfetiYGlobos();
+          }, 1000);
+        }
+      }
+    }
+
+    function lanzarConfetiYGlobos() {
+      for (let i = 0; i < 60; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.width = "10px";
+        confetti.style.height = "10px";
+        confetti.style.backgroundColor = getColor();
+        document.body.appendChild(confetti);
+
+        if (i % 2 === 0) {
+          let balloon = document.createElement("div");
+          balloon.className = "balloon";
+          balloon.style.left = Math.random() * window.innerWidth + "px";
+          balloon.style.width = "40px";
+          balloon.style.height = "60px";
+          balloon.style.borderRadius = "50%";
+          balloon.style.backgroundColor = getColor();
+          balloon.style.animationDuration = (3 + Math.random() * 2) + "s";
+          document.body.appendChild(balloon);
+
+          setTimeout(() => {
+            balloon.remove();
+          }, 6000);
+        }
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 6000);
+      }
+    }
+
+    function getColor() {
+      const colors = ["#ff69b4", "#ffd700", "#87ceeb", "#98fb98", "#ff6347"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
+
